@@ -1,0 +1,127 @@
+-- 1. QUERY 1
+-- ===========================
+SELECT *
+FROM citizens;
+
+-- 2. QUERY 2
+-- ===========================
+SELECT 
+s.service_name,
+s.service_type,
+d.department_name
+FROM smart_services s
+JOIN departments d
+ON s.department_id = d.department_id;
+
+-- 3. QUERY 3
+-- ===========================
+SELECT
+s.service_name,
+l.area_name,
+l.district
+FROM smart_services s
+JOIN locations l
+ON s.location_id = l.location_id;
+
+-- 4. QUERY 4
+-- ===========================
+SELECT
+l.area_name,
+COUNT(c.citizen_id) AS total_citizens
+FROM locations l
+JOIN citizens c
+ON l.location_id = c.location_id
+GROUP BY l.area_name;
+
+-- 5. QUERY 5
+-- ===========================
+SELECT
+d.department_name,
+COUNT(e.employee_id) AS employee_count
+FROM departments d
+JOIN employees e
+ON d.department_id = e.department_id
+GROUP BY d.department_name;
+
+-- 6. QUERY 6
+-- ===========================
+SELECT
+c.first_name,
+c.last_name,
+co.description,
+co.status
+FROM citizens c
+JOIN complaints co
+ON c.citizen_id = co.citizen_id;
+
+-- 7. QUERY 7
+-- ===========================
+SELECT
+s.service_name,
+COUNT(c.complaint_id) AS total_complaints
+FROM smart_services s
+JOIN complaints c
+ON s.service_id = c.service_id
+GROUP BY s.service_name;
+
+-- 8. QUERY 8
+-- ===========================
+SELECT
+AVG(energy_consumption) AS average_energy
+FROM energy_usage;
+
+-- 9. QUERY 9
+-- ===========================
+SELECT
+MAX(energy_consumption) AS highest_usage
+FROM energy_usage;
+
+-- 10. QUERY 10
+-- ===========================
+SELECT
+location_id,
+energy_consumption
+FROM energy_usage
+WHERE energy_consumption >
+(
+SELECT AVG(energy_consumption)
+FROM energy_usage
+);
+
+-- 11. QUERY 11
+-- ===========================
+SELECT
+service_name,
+installation_date
+FROM smart_services
+ORDER BY installation_date DESC;
+
+-- 12. QUERY 12
+-- ===========================
+SELECT *
+FROM smart_services
+WHERE status='Active';
+
+-- 13. QUERY 13
+-- ===========================
+SELECT
+CONCAT(first_name,' ',last_name)
+AS full_name
+FROM citizens;
+
+-- 14. QUERY 14
+-- ===========================
+SELECT *
+FROM complaints
+WHERE complaint_date >= '2026-03-01';
+
+-- 15. QUERY 15
+-- ===========================
+SELECT
+d.department_name,
+COUNT(s.service_id) AS number_of_services
+FROM departments d
+LEFT JOIN smart_services s
+ON d.department_id=s.department_id
+GROUP BY d.department_name
+ORDER BY number_of_services DESC;
